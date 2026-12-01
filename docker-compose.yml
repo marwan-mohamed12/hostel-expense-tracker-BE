@@ -1,4 +1,6 @@
 # Optional later. Unused while the app runs on SQLite + Hibernate.
+# This file does not deploy the app. The Oracle Cloud stack is
+# hostel-expense-tracker/deploy/docker-compose.yml.
 # If you switch: add org.postgresql:postgresql to pom.xml, then
 # docker compose up -d and set spring.datasource.url to this Postgres.
 services:

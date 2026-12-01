@@ -45,7 +45,22 @@ Hibernate is the ORM — do not add extra database engines “just in case”. T
 2. Change `spring.datasource.url` / username / password in `application-local.properties`.
 3. Hibernate detects the dialect for most engines.
 
-`docker-compose.yml` is still in the repo if you later run Postgres in Docker. It is unused until you add the Postgres driver and point the properties at it.
+`docker-compose.yml` is still in the repo if you later run Postgres in Docker. It is unused until you add the Postgres driver and point the properties at it. It does not start this API.
+
+## Production image
+
+`Dockerfile` builds the jar and runs it with the `prod` profile. SQLite is stored at `/app/data/hostel.db`. The Oracle Cloud stack (nginx + this API) lives in the Angular repo at `deploy/`. See `F:\grok\hostel-expense-tracker\deploy\ORACLE.md`.
+
+Required environment variables when `SPRING_PROFILES_ACTIVE=prod`:
+
+| Variable | Purpose |
+|----------|---------|
+| `APP_JWT_SECRET` | Random signing key, at least 32 characters |
+| `APP_SEED_ADMIN_PASSWORD` | First-boot admin password |
+| `APP_SEED_VIEWER_PASSWORD` | First-boot viewer password |
+| `APP_CORS_ALLOWED_ORIGINS` | Public site origin, for example `http://YOUR_PUBLIC_IP` |
+
+The prod profile refuses the local demo secret and the `admin123` / `viewer123` passwords. Seed passwords are written only when that user does not exist yet.
 
 ## Auth
 

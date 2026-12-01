@@ -61,6 +61,10 @@ public class DatabaseSupportConfig {
             return null;
         }
         String path = url.substring(SQLITE_PREFIX.length());
+        int query = path.indexOf('?');
+        if (query >= 0) {
+            path = path.substring(0, query);
+        }
         if (path.isBlank() || path.startsWith(":memory:") || path.contains("mode=memory")) {
             return null;
         }
