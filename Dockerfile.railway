@@ -34,4 +34,7 @@ ENV SPRING_PROFILES_ACTIVE=prod
 ENV JAVA_TOOL_OPTIONS="-Xms128m -Xmx256m -XX:+UseSerialGC -XX:MaxMetaspaceSize=96m -XX:ReservedCodeCacheSize=32m -Xss256k -XX:+ExitOnOutOfMemoryError -Djava.security.egd=file:/dev/urandom"
 EXPOSE 8080
 
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=5 \
+    CMD curl -fsS "http://127.0.0.1:${PORT:-8080}/api/health" || exit 1
+
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
