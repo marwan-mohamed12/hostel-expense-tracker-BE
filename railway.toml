@@ -1,0 +1,24 @@
+# Stay on Railway's Free plan. It includes $5 of usage and then stops the app.
+# Do not upgrade to Hobby: that plan charges $5 even when usage is lower, and
+# anything past $5 is billed on top. Railway's hard spending cap cannot be set
+# below $10, so Hobby cannot enforce a $5 ceiling.
+#
+# One replica, 512 MB ceiling, sleep after a few idle minutes. SQLite lives on
+# the volume mounted at /app/data (0.5 GB is the Free plan maximum).
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile.railway"
+
+[deploy]
+sleepApplication = true
+numReplicas = 1
+healthcheckPath = "/api/health"
+healthcheckTimeout = 180
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+requiredMountPath = "/app/data"
+
+[deploy.limitOverride.containers]
+cpu = 1
+memoryBytes = 536870912
